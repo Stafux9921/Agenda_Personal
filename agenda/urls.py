@@ -16,7 +16,22 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from citas import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('servicios/iva/', views.servicios_iva, name='servicios_iva'),
+    path('servicios/resumen/', views.resumen_servicios, name='resumen_servicios'),
+    path('servicios/', views.lista_servicios, name='lista_servicios'),
+    path('citas/ingresos/', views.ingresos_facturados, name='ingresos_facturados'),
+    path('citas/pendientes/', views.citas_pendientes, name='citas_pendientes'),
+    path('citas/<int:numero>/pagado/', views.total_pagado, name='total_pagado'),
+    path('citas/', views.lista_citas, name='lista_citas'),
+    path('servicios/economicos/', views.servicios_economicos, name='servicios_economicos'),
+    path('cita/<int:numero>/estado/', views.mensaje_estado, name='mensaje_estado'),
+    path('cita/<int:numero>/', views.detalle_cita, name='detalle_cita'),
+    path('citas/duracion/', views.tiempo_agendado, name='tiempo_agendado'),
+    path('clientes/citas/', views.citas_por_cliente, name='citas_por_cliente'),
+    path('informe/', views.informe_general, name='informe_general'),
+    path('servicios/populares/', views.servicios_populares, name='servicios_populares'),
 ]
